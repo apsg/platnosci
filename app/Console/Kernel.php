@@ -2,6 +2,7 @@
 namespace App\Console;
 
 use App\Console\Commands\FixQueueOrdersCommand;
+use App\Console\Commands\TestInvoiceCommand;
 use App\Console\Commands\TestOrderEventCommand;
 use App\Console\Commands\TestQueueCommand;
 use App\Domains\Actions\RetryActionCommand;
@@ -19,6 +20,7 @@ class Kernel extends ConsoleKernel
         InvoiceCredentialsTestCommand::class,
         RetryActionCommand::class,
         RetryFailedActionsCommand::class,
+        TestInvoiceCommand::class,
     ];
 
     protected function schedule(Schedule $schedule)
