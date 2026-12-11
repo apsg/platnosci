@@ -38,16 +38,16 @@ class Order extends Component
     public function rules(): array
     {
         return [
-            'email'     => ['required', 'email', new RequirementsRule($this->sale)],
-            'phone'     => ['required', new PhoneRule],
-            'accept'    => ['required', 'boolean', new AcceptedBoolRule],
-            'isPesel'   => ['required', 'boolean'],
-            'pesel'     => Rule::when($this->isPesel,
+            'email'   => ['required', 'email', new RequirementsRule($this->sale)],
+            'phone'   => ['required', new PhoneRule],
+            'accept'  => ['required', 'boolean', new AcceptedBoolRule],
+            'isPesel' => ['required', 'boolean'],
+            'pesel'   => Rule::when($this->isPesel,
                 ['required', 'string', 'required_if:isPesel,true', new PeselRule]
             ),
             'firstname' => Rule::when($this->isPesel,
                 ['required', 'string']),
-            'lastname'  => Rule::when($this->isPesel,
+            'lastname' => Rule::when($this->isPesel,
                 ['required', 'string']),
         ];
     }

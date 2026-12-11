@@ -58,7 +58,7 @@ class Invoice
         return $this->invoiceId;
     }
 
-    protected function getAttributes(): array
+    public function getAttributes(): array
     {
         $now = Carbon::now()->format('Y-m-d');
 
